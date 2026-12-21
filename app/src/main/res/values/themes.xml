@@ -1,0 +1,28 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.PeanutExplorer" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accentBright</item>
+        <item name="colorOnPrimary">@color/onAccent</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="android:windowBackground">@drawable/bg_app_gradient</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/subtext</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="materialButtonStyle">@style/Widget.PeanutExplorer.Button.Glass</item>
+    </style>
+
+    <!-- Glass button: translucent fill + hairline stroke instead of a solid filled Material button. -->
+    <style name="Widget.PeanutExplorer.Button.Glass" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:background">@drawable/bg_glass_panel</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="backgroundTint">@null</item>
+        <item name="rippleColor">@color/glassPanelStrong</item>
+    </style>
+
+    <style name="Theme.PeanutExplorer.CodeEditor" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/codeEditorBackground</item>
+        <item name="colorPrimary">@color/accentBright</item>
+    </style>
+</resources>

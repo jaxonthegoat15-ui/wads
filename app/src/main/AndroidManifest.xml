@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Needed to list installed packages for the game scanner -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- optional: pulling symbol/type-tree defs -->
+
+    <application
+        android:name=".PeanutExplorerApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.PeanutExplorer"
+        android:requestLegacyExternalStorage="false">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.PeanutExplorer">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Peanut Explorer's own built-in code editor (Sora Editor-backed), launched from
+             Apktool-Kit's decompile output or any file picked in Explorer. -->
+        <activity
+            android:name=".ui.editor.CodeEditorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PeanutExplorer.CodeEditor"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Browses a plain on-device folder (extracted APK output, decompile output) and
+             opens a tapped file straight into CodeEditorActivity. -->
+        <activity
+            android:name=".ui.browser.FileBrowserActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PeanutExplorer" />
+
+        <!--
+            Shizuku delivers permission results and binder handoff through this provider.
+            authorities MUST stay unique per-app: <applicationId>.shizuku
+        -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+    </application>
+</manifest>

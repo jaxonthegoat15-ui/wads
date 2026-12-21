@@ -1,0 +1,24 @@
+<resources>
+    <!-- Sleek grey glass palette: cool neutral greys, translucent panel colors, soft accent -->
+    <color name="background">#15161A</color>
+    <color name="backgroundTop">#2A2C33</color>
+    <color name="backgroundBottom">#101114</color>
+
+    <color name="surface">#3A3C44</color>
+    <color name="glassPanel">#38FFFFFF</color>       <!-- white @ ~22% alpha, frosted panel fill -->
+    <color name="glassPanelStrong">#52FFFFFF</color> <!-- white @ ~32% alpha, selected/elevated state -->
+    <color name="glassStroke">#40FFFFFF</color>       <!-- hairline border on glass panels -->
+    <color name="glassHighlight">#1AFFFFFF</color>    <!-- faint top sheen -->
+
+    <color name="codeBackground">#CC1C1D21</color>   <!-- near-opaque dark glass behind code/log text -->
+    <color name="codeEditorBackground">#1B1C20</color>
+    <color name="codeEditorGutter">#232529</color>
+
+    <color name="accent">#9BA3AE</color>             <!-- muted steel-grey accent, not a bright color pop -->
+    <color name="accentBright">#C7CCD4</color>
+    <color name="onAccent">#101114</color>
+
+    <color name="text">#ECEDF0</color>
+    <color name="subtext">#9A9DA6</color>
+    <color name="divider">#2E3036</color>
+</resources>
