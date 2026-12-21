@@ -1,0 +1,68 @@
+name: Android Build
+
+# Builds Peanut Explorer's debug APK on every push/PR and on demand.
+#
+# This project has no committed Gradle wrapper (gradlew / gradle-wrapper.jar): the
+# environment this project was scaffolded in has no network access to Gradle's or
+# Google's distribution servers, so a wrapper jar couldn't be fetched/verified there.
+# gradle/actions/setup-gradle below installs a real Gradle distribution directly on the
+# runner instead, so the build works here without needing a wrapper at all. If you'd
+# rather develop with `./gradlew` locally, run `gradle wrapper --gradle-version 8.7` once
+# on a machine with normal internet access — Android Studio can also generate it for you
+# the first time you open this project, if it offers to.
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          # GitHub's hosted runners now ship cmdline-tools 12.0, whose sdkmanager no
+          # longer resolves the obsolete legacy 'tools' package — this action's default
+          # `packages` input is 'tools platform-tools', which fails with "Failed to find
+          # package 'tools'" before anything else runs. Override it to drop 'tools'.
+          packages: "platform-tools"
+
+      - name: Accept SDK licenses
+        # android-actions/setup-android should already do this, but on a headless runner
+        # an unaccepted license is a common, confusing way for the next step to fail —
+        # cheap to re-assert explicitly.
+        run: yes | sdkmanager --licenses || true
+
+      - name: Install required SDK platform & build-tools
+        # Plain package install syntax (no --install flag — that flag is documented only
+        # for the ndk/cmake install shorthand, not regular platform/build-tools packages).
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeanutExplorer-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
